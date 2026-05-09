@@ -34,7 +34,7 @@ router.post('/', verifyToken, (req, res) => {
 router.delete('/:id', verifyToken, (req, res) => {
   const article = db.getArticleById(req.params.id);
   if (!article) return res.status(404).json({ error: 'Стаття не знайдена' });
-  if (article.author_id !== req.user.id && req.user.role !== 'admin') {
+  if (article.authorId !== req.user.id && req.user.role !== 'admin') {
     return res.status(403).json({ error: 'Недостатньо прав' });
   }
   db.deleteArticle(req.params.id);
